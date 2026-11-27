@@ -16,10 +16,10 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
-import plotly.graph_objects as go
+from plotly import graph_objects as go
 import streamlit as st
 import yfinance as yf
-from plotly.subplots import make_subplots
+from plotly import subplots
 
 st.set_page_config(page_title="Stock Trading Simulator", page_icon="📈", layout="wide")
 
@@ -346,7 +346,7 @@ with tab_market:
     try:
         df = get_history(symbol, period)
         # Two charts in one: candles on top, volume bars underneath
-        fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.75, 0.25], vertical_spacing=0.04)
+        fig = subplots.make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.75, 0.25], vertical_spacing=0.04)
         fig.add_trace(go.Candlestick(x=df.index, open=df["Open"], high=df["High"], low=df["Low"], close=df["Close"],
                                      increasing_line_color="#26a69a", decreasing_line_color="#ef5350", name="Price"), row=1, col=1)
         if show_avg:
