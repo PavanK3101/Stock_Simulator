@@ -276,7 +276,10 @@ portfolio = st.session_state["portfolio"]
 # Show the result of the last buy/sell (we store it before rerunning the page)
 if "message" in st.session_state:
     ok, text = st.session_state.pop("message")
-    st.success(text) if ok else st.error(text)
+        if ok:
+            st.success(text)
+        else:
+            st.error(text)
 
 # ── Sidebar: stock search, charges, reset ────────────────────────────────────
 with st.sidebar:
